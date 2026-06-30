@@ -1,0 +1,644 @@
+     1→"use client";
+     2→
+     3→import { createContext, useContext, useState, ReactNode } from "react";
+     4→
+     5→export type Language = "PT" | "EN" | "ES";
+     6→
+     7→type LanguageContextType = {
+     8→  lang: Language;
+     9→  setLang: (lang: Language) => void;
+    10→  t: (typeof translations)["PT"];
+    11→};
+    12→
+    13→const translations = {
+    14→  PT: {
+    15→    nav: {
+    16→      metodo: "Método",
+    17→      servicos: "Serviços",
+    18→      depoimentos: "Depoimentos",
+    19→      sobreNos: "Sobre Nós",
+    20→      contato: "Contato",
+    21→      blog: "Blog",
+    22→      ctaButton: "Contato",
+    23→    },
+    24→    hero: {
+    25→      eyebrow: "Agência de Marketing Digital • Atendimento no Brasil e Exterior",
+    26→      title1: "Sua empresa já tem potencial.",
+    27→      title2: "Falta a estratégia certa para",
+    28→      words: ["crescer", "vender mais", "ter mais clientes"],
+    29→      stats: [
+    30→        { value: "+150", label: "Empresas transformadas" },
+    31→        { value: "-60%", label: "Custo de aquisição" },
+    32→        { value: "8x", label: "Retorno sobre investimento" },
+    33→      ],
+    34→    },
+    35→    features: {
+    36→      eyebrow: "Nossa Essência",
+    37→      title1: "Parceria de",
+    38→      title2: "resultados.",
+    39→      description:
+    40→        "Seu negócio não precisa de mais esforço, precisa de direção. Diagnosticamos o que trava seus resultados e criamos funis completos do anúncio ao site de alta conversão para fazer sua empresa vender todo dia, focando no público certo seja no Brasil ou exterior.",
+    41→      card01: {
+    42→        number: "01",
+    43→        title: "Conversão de Ponta a Ponta",
+    44→        description:
+    45→          "Trazer o visitante é só a metade do caminho. Nossa estrutura conecta campanhas validadas com páginas otimizadas. Filtramos curiosos e transformamos a atenção do seu público em clientes reais e lucrativos.",
+    46→        statValue: "-60%",
+    47→        statLabel: "no custo de aquisição",
+    48→      },
+    49→    },
+    50→    howItWorks: {
+    51→      eyebrow: "O Método",
+    52→      title1: "Diagnóstico.",
+    53→      title2: "Execução.",
+    54→      title3: "Escala.",
+    55→      steps: [
+    56→        {
+    57→          number: "01",
+    58→          title: "Diagnóstico & Plano",
+    59→          subtitle: "sua estratégia",
+    60→          description:
+    61→            "Entendemos seu mercado e montamos um plano de ação sob medida antes de investir um real. Nada de soluções genéricas para a sua empresa.",
+    62→        },
+    63→        {
+    64→          number: "02",
+    65→          title: "Execução Direta",
+    66→          subtitle: "suas campanhas",
+    67→          description:
+    68→            "Colocamos a mão na massa. Estruturamos páginas de alta conversão e rodamos seus anúncios com acompanhamento em tempo real.",
+    69→        },
+    70→        {
+    71→          number: "03",
+    72→          title: "Otimização e ROI",
+    73→          subtitle: "seus lucros",
+    74→          description:
+    75→            "Medimos os dados, ajustamos os gargalos e escalamos o que funciona. O foco é colocar clientes no seu funil com previsibilidade e lucro real.",
+    76→        },
+    77→      ],
+    78→    },
+    79→    security: {
+    80→      eyebrow: "— O Que Fazemos",
+    81→      title1: "Soluções completas,",
+    82→      title2: "foco em resultado.",
+    83→      description:
+    84→        "Conectamos o seu negócio aos clientes certos. Nosso método integra, posicionamento de mercado, SEO estratégico e anúncios precisos que levam o cliente ideal para sua empresa. Uma estrutura completa desenvolvida exclusivamente para atrair quem realmente busca pelo seu serviço.",
+    85→      cards: [
+    86→        {
+    87→          title: "Posicionamento Digital",
+    88→          description:
+    89→            "Alinhamos a comunicação e a autoridade da sua marca para atrair leads qualificados e filtrar os curiosos antes mesmo do clique.",
+    90→        },
+    91→        {
+    92→          title: "Anúncios (Tráfego Pago)",
+    93→          description:
+    94→            "Criação, otimização e escala de campanhas no Google Ads e Meta Ads para alcançar o público ideal no momento exato de compra.",
+    95→        },
+    96→        {
+    97→          title: "Sites & Landing Pages",
+    98→          description:
+    99→            "Desenvolvimento de estruturas ultra-rápidas, focadas na experiência do usuário e desenhadas exclusivamente para transformar o clique do anúncio em faturamento.",
+   100→        },
+   101→        {
+   102→          title: "Integração de CRM & Automações",
+   103→          description:
+   104→            "Conexão nativa entre suas páginas e o WhatsApp ou CRM da sua equipe comercial. Automatizamos os processos para o lead ser atendido em segundos e nenhuma venda ser perdida.",
+   105→        },
+   106→      ],
+   107→    },
+   108→    infrastructure: {
+   109→      eyebrow: "Alcance Internacional",
+   110→      title1: "Domine",
+   111→      title2: "o seu mercado.",
+   112→      description:
+   113→        "Chega de depender apenas de indicações ou do público do seu bairro. Nossa estrutura de anúncios mapeia e atrai compradores qualificados em qualquer lugar. Você foca na entrega do produto/serviço, nós trazemos a escala.",
+   114→      mainStat: { value: "5", label: "Países de atuação" },
+   115→      mainStatText:
+   116→        "Estratégias validadas e adaptadas para a realidade cultural e econômica de cada região.",
+   117→      stats: [
+   118→        { value: "100%", label: "Foco no que põe dinheiro no seu caixa." },
+   119→        { value: "24/7", label: "Máquina de captação rodando sem parar." },
+   120→      ],
+   121→      regionTag: "— ATENDIMENTO",
+   122→      regions: [
+   123→        { name: "Brasil", sublabel: "Todas as regiões" },
+   124→        { name: "Estados Unidos", sublabel: "Mercado americano" },
+   125→        { name: "Europa", sublabel: "Irlanda e Portugal" },
+   126→        { name: "Austrália", sublabel: "Sydney" },
+   127→      ],
+   128→    },
+   129→    integrations: {
+   130→      eyebrow: "— Integração Total",
+   131→      title1: "Connect",
+   132→      title2: "everything.",
+   133→      description:
+   134→        "Seus anúncios, suas páginas e o seu WhatsApp integrados em um ecossistema de alta performance. Automatizamos o caminho do clique até o fechamento para a sua empresa vender todos os dias.",
+   135→    },
+   136→    metrics: {
+   137→      title1: "Clientes que",
+   138→      title2: "recomendam a Connect.",
+   139→    },
+   140→    testimonials: {
+   141→      badge: "5.0/5 • 150+ reviews",
+   142→    },
+   143→    contato: {
+   144→      eyebrow: "— Contato",
+   145→      title1: "Vamos conversar",
+   146→      title2: "sobre o seu projeto.",
+   147→      description:
+   148→        "Conte para a gente onde quer chegar. Em poucas horas você recebe um diagnóstico gratuito e um plano de ação sob medida para o seu negócio.",
+   149→      diferenciais: [
+   150→        { label: "Foco em ROI", value: "Foco total em ROI e resultados mensuráveis. (Sem achismo)." },
+   151→        { label: "Sob medida", value: "Estratégia sob medida construída do zero para o seu negócio." },
+   152→        { label: "Atendimento próximo", value: "Atendimento próximo, humano e acesso direto à equipe." },
+   153→        { label: "Visão global", value: "Entendimento global do empreendedor brasileiro, adaptado a qualquer mercado." },
+   154→      ],
+   155→      form: {
+   156→        name: "Nome *",
+   157→        namePlaceholder: "Seu nome",
+   158→        email: "E-mail *",
+   159→        emailPlaceholder: "voce@empresa.com.br",
+   160→        phone: "Telefone / WhatsApp",
+   161→        phonePlaceholder: "(51) 99458-6458",
+   162→        social: "@Redes sociais",
+   163→        socialPlaceholder: "@suaempresa",
+   164→        company: "Empresa",
+   165→        companyPlaceholder: "Nome da sua empresa (opcional)",
+   166→        message: "Mensagem *",
+   167→        messagePlaceholder: "Conte um pouco sobre o seu negócio e onde quer chegar...",
+   168→        submit: "Enviar mensagem",
+   169→        sending: "Enviando...",
+   170→        sent: "✓ Mensagem enviada!",
+   171→        sentMessage: "✓ Obrigado! Entraremos em contato em até 24 horas.",
+   172→        error: "Erro ao enviar. Tente novamente ou nos chame no WhatsApp.",
+   173→      },
+   174→    },
+   175→    quemSomos: {
+   176→      eyebrow: "— Quem Somos",
+   177→      title1: "Muito prazer,",
+   178→      title2: "somos a Connect.",
+   179→      paragraphs: [
+   180→        "Nós nascemos da prática. Não acreditamos em enrolação, linguagem técnica exagerada ou em ficar apenas na teoria esperando o momento 'perfeito'.",
+   181→        "Nosso negócio é colocar a mão na massa, estruturar o que precisa ser feito e otimizar o processo para dar resultado. Enxergamos muito além da ferramenta: seja em tráfego, design ou automações, nosso objetivo é fazer o seu projeto crescer com segurança.",
+   182→        "Somos o braço direito que fala a sua língua, descomplica o digital e foca no que realmente importa: o crescimento do seu negócio.",
+   183→      ],
+   184→      scrollHint: "Role para explorar",
+   185→    },
+   186→    cta: {
+   187→      eyebrow: "— Vamos começar",
+   188→      title1: "Pronto para fazer",
+   189→      title2: "sua empresa",
+   190→      title3: "crescer de verdade?",
+   191→      description:
+   192→        "Dê o primeiro passo hoje. Receba um diagnóstico gratuito e um plano de ação sob medida para o seu negócio — sem compromisso, sem enrolação. Só estratégia que funciona.",
+   193→      button1: "Falar no WhatsApp agora",
+   194→      button2: "Agendar diagnóstico gratuito",
+   195→      trust: [
+   196→        "Resposta em até 24h",
+   197→        "Atendimento no Brasil e exterior",
+   198→        "Sem fidelidade, sem taxa de setup",
+   199→      ],
+   200→    },
+   201→    footer: {
+   202→      description:
+   203→        "Agência de marketing digital focada em resultados reais. Estratégia, tráfego pago e automações para fazer sua empresa crescer todos os dias.",
+   204→      columns: {
+   205→        Contato: [
+   206→          "contato@connect.com.br",
+   207→          "WhatsApp: +55 51 99458-6458",
+   208→          "Atendimento no Brasil e Exterior",
+   209→          "Seg–Sex, 9h às 18h",
+   210→        ],
+   211→        Legal: ["Privacidade", "Termos de Uso", "Política de Cookies"],
+   212→      },
+   213→      copyright: "Connect. Todos os direitos reservados.",
+   214→      status: "Atendimento ativo",
+   215→      tagline: "Feito no Brasil para o mundo",
+   216→    },
+   217→  },
+   218→  EN: {
+   219→    nav: {
+   220→      metodo: "Method",
+   221→      servicos: "Services",
+   222→      depoimentos: "Testimonials",
+   223→      sobreNos: "About Us",
+   224→      contato: "Contact",
+   225→      blog: "Blog",
+   226→      ctaButton: "Contact",
+   227→    },
+   228→    hero: {
+   229→      eyebrow: "Digital Marketing Agency • Serving Brazil and Abroad",
+   230→      title1: "Your business already has potential.",
+   231→      title2: "It just needs the right strategy to",
+   232→      words: ["grow", "sell more", "get more clients"],
+   233→      stats: [
+   234→        { value: "+150", label: "Businesses transformed" },
+   235→        { value: "-60%", label: "Acquisition cost" },
+   236→        { value: "8x", label: "Return on investment" },
+   237→      ],
+   238→    },
+   239→    features: {
+   240→      eyebrow: "Our Essence",
+   241→      title1: "Partnership for",
+   242→      title2: "results.",
+   243→      description:
+   244→        "Your business doesn't need more effort, it needs direction. We diagnose what's holding back your results and build complete funnels from ads to high-converting websites to make your company sell every day, targeting the right audience in Brazil or abroad.",
+   245→      card01: {
+   246→        number: "01",
+   247→        title: "End-to-End Conversion",
+   248→        description:
+   249→          "Bringing visitors is only half the journey. Our structure connects validated campaigns with optimized pages. We filter out the curious and turn your audience's attention into real, profitable customers.",
+   250→        statValue: "-60%",
+   251→        statLabel: "on acquisition cost",
+   252→      },
+   253→    },
+   254→    howItWorks: {
+   255→      eyebrow: "The Method",
+   256→      title1: "Diagnosis.",
+   257→      title2: "Execution.",
+   258→      title3: "Scale.",
+   259→      steps: [
+   260→        {
+   261→          number: "01",
+   262→          title: "Diagnosis & Plan",
+   263→          subtitle: "your strategy",
+   264→          description:
+   265→            "We understand your market and build a tailored action plan before investing a single dollar. No generic solutions for your business.",
+   266→        },
+   267→        {
+   268→          number: "02",
+   269→          title: "Direct Execution",
+   270→          subtitle: "your campaigns",
+   271→          description:
+   272→            "We roll up our sleeves. We build high-converting pages and run your ads with real-time monitoring.",
+   273→        },
+   274→        {
+   275→          number: "03",
+   276→          title: "Optimization & ROI",
+   277→          subtitle: "your profits",
+   278→          description:
+   279→            "We measure data, fix bottlenecks, and scale what works. The focus is putting clients in your funnel with predictability and real profit.",
+   280→        },
+   281→      ],
+   282→    },
+   283→    security: {
+   284→      eyebrow: "— What We Do",
+   285→      title1: "Complete solutions,",
+   286→      title2: "focused on results.",
+   287→      description:
+   288→        "We connect your business to the right customers. Our method integrates market positioning, strategic SEO, and precise ads that bring the ideal client to your company. A complete structure developed exclusively to attract those who are actually looking for your service.",
+   289→      cards: [
+   290→        {
+   291→          title: "Digital Positioning",
+   292→          description:
+   293→            "We align your brand's communication and authority to attract qualified leads and filter out the curious before they even click.",
+   294→        },
+   295→        {
+   296→          title: "Ads (Paid Traffic)",
+   297→          description:
+   298→            "Creation, optimization, and scaling of campaigns on Google Ads and Meta Ads to reach the ideal audience at the exact moment of purchase.",
+   299→        },
+   300→        {
+   301→          title: "Websites & Landing Pages",
+   302→          description:
+   303→            "Development of ultra-fast structures, focused on user experience and designed exclusively to turn ad clicks into revenue.",
+   304→        },
+   305→        {
+   306→          title: "CRM Integration & Automations",
+   307→          description:
+   308→            "Native connection between your pages and WhatsApp or your sales team's CRM. We automate processes so leads are served in seconds and no sale is lost.",
+   309→        },
+   310→      ],
+   311→    },
+   312→    infrastructure: {
+   313→      eyebrow: "International Reach",
+   314→      title1: "Dominate",
+   315→      title2: "your market.",
+   316→      description:
+   317→        "Stop relying only on referrals or your neighborhood's audience. Our ad structure maps and attracts qualified buyers anywhere. You focus on delivering the product/service, we bring the scale.",
+   318→      mainStat: { value: "5", label: "Countries served" },
+   319→      mainStatText:
+   320→        "Validated strategies adapted to the cultural and economic reality of each region.",
+   321→      stats: [
+   322→        { value: "100%", label: "Focused on what puts money in your pocket." },
+   323→        { value: "24/7", label: "Capture machine running non-stop." },
+   324→      ],
+   325→      regionTag: "— SERVICE",
+   326→      regions: [
+   327→        { name: "Brazil", sublabel: "All regions" },
+   328→        { name: "United States", sublabel: "US market" },
+   329→        { name: "Europe", sublabel: "Ireland and Portugal" },
+   330→        { name: "Australia", sublabel: "Sydney" },
+   331→      ],
+   332→    },
+   333→    integrations: {
+   334→      eyebrow: "— Total Integration",
+   335→      title1: "Connect",
+   336→      title2: "everything.",
+   337→      description:
+   338→        "Your ads, your pages, and your WhatsApp integrated into a high-performance ecosystem. We automate the path from click to closing so your company sells every day.",
+   339→    },
+   340→    metrics: {
+   341→      title1: "Clients who",
+   342→      title2: "recommend Connect.",
+   343→    },
+   344→    testimonials: {
+   345→      badge: "5.0/5 • 150+ reviews",
+   346→    },
+   347→    contato: {
+   348→      eyebrow: "— Contact",
+   349→      title1: "Let's talk",
+   350→      title2: "about your project.",
+   351→      description:
+   352→        "Tell us where you want to go. Within a few hours you'll receive a free diagnosis and a tailored action plan for your business.",
+   353→      diferenciais: [
+   354→        { label: "ROI Focus", value: "Total focus on ROI and measurable results. (No guessing)." },
+   355→        { label: "Tailored", value: "Tailored strategy built from scratch for your business." },
+   356→        { label: "Close service", value: "Close, human service with direct access to the team." },
+   357→        { label: "Global vision", value: "Global understanding of the entrepreneur, adapted to any market." },
+   358→      ],
+   359→      form: {
+   360→        name: "Name *",
+   361→        namePlaceholder: "Your name",
+   362→        email: "Email *",
+   363→        emailPlaceholder: "you@company.com",
+   364→        phone: "Phone / WhatsApp",
+   365→        phonePlaceholder: "(51) 99458-6458",
+   366→        social: "@Social media",
+   367→        socialPlaceholder: "@yourcompany",
+   368→        company: "Company",
+   369→        companyPlaceholder: "Your company name (optional)",
+   370→        message: "Message *",
+   371→        messagePlaceholder: "Tell us about your business and where you want to go...",
+   372→        submit: "Send message",
+   373→        sending: "Sending...",
+   374→        sent: "✓ Message sent!",
+   375→        sentMessage: "✓ Thank you! We'll get in touch within 24 hours.",
+   376→        error: "Error sending. Try again or reach us on WhatsApp.",
+   377→      },
+   378→    },
+   379→    quemSomos: {
+   380→      eyebrow: "— About Us",
+   381→      title1: "Nice to meet you,",
+   382→      title2: "we are Connect.",
+   383→      paragraphs: [
+   384→        "We were born from practice. We don't believe in fluff, exaggerated technical jargon, or just staying in theory waiting for the 'perfect' moment.",
+   385→        "Our business is rolling up our sleeves, structuring what needs to be done, and optimizing the process for results. We see far beyond the tool: whether in traffic, design, or automations, our goal is to make your project grow safely.",
+   386→        "We are the right hand that speaks your language, simplifies the digital, and focuses on what really matters: growing your business.",
+   387→      ],
+   388→      scrollHint: "Scroll to explore",
+   389→    },
+   390→    cta: {
+   391→      eyebrow: "— Let's get started",
+   392→      title1: "Ready to make",
+   393→      title2: "your company",
+   394→      title3: "grow for real?",
+   395→      description:
+   396→        "Take the first step today. Get a free diagnosis and a tailored action plan for your business — no commitment, no fluff. Just strategy that works.",
+   397→      button1: "Chat on WhatsApp now",
+   398→      button2: "Schedule free diagnosis",
+   399→      trust: [
+   400→        "Response within 24h",
+   401→        "Serving Brazil and abroad",
+   402→        "No contracts, no setup fee",
+   403→      ],
+   404→    },
+   405→    footer: {
+   406→      description:
+   407→        "Digital marketing agency focused on real results. Strategy, paid traffic, and automations to make your company grow every day.",
+   408→      columns: {
+   409→        Contato: [
+   410→          "contato@connect.com.br",
+   411→          "WhatsApp: +55 51 99458-6458",
+   412→          "Serving Brazil and Abroad",
+   413→          "Mon–Fri, 9am to 6pm",
+   414→        ],
+   415→        Legal: ["Privacy", "Terms of Use", "Cookie Policy"],
+   416→      },
+   417→      copyright: "Connect. All rights reserved.",
+   418→      status: "Service active",
+   419→      tagline: "Made in Brazil for the world",
+   420→    },
+   421→  },
+   422→  ES: {
+   423→    nav: {
+   424→      metodo: "Método",
+   425→      servicos: "Servicios",
+   426→      depoimentos: "Testimonios",
+   427→      sobreNos: "Sobre Nosotros",
+   428→      contato: "Contacto",
+   429→      blog: "Blog",
+   430→      ctaButton: "Contacto",
+   431→    },
+   432→    hero: {
+   433→      eyebrow: "Agencia de Marketing Digital • Atención en Brasil y el Extranjero",
+   434→      title1: "Tu empresa ya tiene potencial.",
+   435→      title2: "Solo le falta la estrategia correcta para",
+   436→      words: ["crecer", "vender más", "tener más clientes"],
+   437→      stats: [
+   438→        { value: "+150", label: "Empresas transformadas" },
+   439→        { value: "-60%", label: "Costo de adquisición" },
+   440→        { value: "8x", label: "Retorno de inversión" },
+   441→      ],
+   442→    },
+   443→    features: {
+   444→      eyebrow: "Nuestra Esencia",
+   445→      title1: "Alianza para",
+   446→      title2: "resultados.",
+   447→      description:
+   448→        "Tu negocio no necesita más esfuerzo, necesita dirección. Diagnosticamos lo que frena tus resultados y creamos embudos completos del anuncio al sitio de alta conversión para hacer tu empresa vender todos los días, enfocándonos en el público correcto sea en Brasil o el extranjero.",
+   449→      card01: {
+   450→        number: "01",
+   451→        title: "Conversión de Punta a Punta",
+   452→        description:
+   453→          "Traer visitantes es solo la mitad del camino. Nuestra estructura conecta campañas validadas con páginas optimizadas. Filtramos a los curiosos y transformamos la atención de tu público en clientes reales y rentables.",
+   454→        statValue: "-60%",
+   455→        statLabel: "en costo de adquisición",
+   456→      },
+   457→    },
+   458→    howItWorks: {
+   459→      eyebrow: "El Método",
+   460→      title1: "Diagnóstico.",
+   461→      title2: "Ejecución.",
+   462→      title3: "Escala.",
+   463→      steps: [
+   464→        {
+   465→          number: "01",
+   466→          title: "Diagnóstico y Plan",
+   467→          subtitle: "tu estrategia",
+   468→          description:
+   469→            "Entendemos tu mercado y construimos un plan de acción a medida antes de invertir un solo real. Nada de soluciones genéricas para tu empresa.",
+   470→        },
+   471→        {
+   472→          number: "02",
+   473→          title: "Ejecución Directa",
+   474→          subtitle: "tus campañas",
+   475→          description:
+   476→            "Nos remangamos. Estructuramos páginas de alta conversión y ejecutamos tus anuncios con monitoreo en tiempo real.",
+   477→        },
+   478→        {
+   479→          number: "03",
+   480→          title: "Optimización y ROI",
+   481→          subtitle: "tus ganancias",
+   482→          description:
+   483→            "Medimos los datos, ajustamos los cuellos de botella y escalamos lo que funciona. El enfoque es poner clientes en tu embudo con previsibilidad y ganancia real.",
+   484→        },
+   485→      ],
+   486→    },
+   487→    security: {
+   488→      eyebrow: "— Lo Que Hacemos",
+   489→      title1: "Soluciones completas,",
+   490→      title2: "enfocadas en resultados.",
+   491→      description:
+   492→        "Conectamos tu negocio con los clientes correctos. Nuestro método integra posicionamiento de mercado, SEO estratégico y anuncios precisos que llevan al cliente ideal a tu empresa. Una estructura completa desarrollada exclusivamente para atraer a quien realmente busca tu servicio.",
+   493→      cards: [
+   494→        {
+   495→          title: "Posicionamiento Digital",
+   496→          description:
+   497→            "Alineamos la comunicación y la autoridad de tu marca para atraer leads calificados y filtrar a los curiosos antes del clic.",
+   498→        },
+   499→        {
+   500→          title: "Anuncios (Tráfico Pago)",
+   501→          description:
+   502→            "Creación, optimización y escalamiento de campañas en Google Ads y Meta Ads para alcanzar al público ideal en el momento exacto de compra.",
+   503→        },
+   504→        {
+   505→          title: "Sitios y Landing Pages",
+   506→          description:
+   507→            "Desarrollo de estructuras ultrarrápidas, enfocadas en la experiencia del usuario y diseñadas exclusivamente para transformar el clic del anuncio en facturación.",
+   508→        },
+   509→        {
+   510→          title: "Integración de CRM y Automatizaciones",
+   511→          description:
+   512→            "Conexión nativa entre tus páginas y el WhatsApp o CRM de tu equipo comercial. Automatizamos los procesos para que el lead sea atendido en segundos y no se pierda ninguna venta.",
+   513→        },
+   514→      ],
+   515→    },
+   516→    infrastructure: {
+   517→      eyebrow: "Alcance Internacional",
+   518→      title1: "Domina",
+   519→      title2: "tu mercado.",
+   520→      description:
+   521→        "Deja de depender solo de recomendaciones o del público de tu barrio. Nuestra estructura de anuncios mapea y atrae compradores calificados en cualquier lugar. Tú te enfocas en entregar el producto/servicio, nosotros traemos la escala.",
+   522→      mainStat: { value: "5", label: "Países de atención" },
+   523→      mainStatText:
+   524→        "Estrategias validadas y adaptadas a la realidad cultural y económica de cada región.",
+   525→      stats: [
+   526→        { value: "100%", label: "Enfoque en lo que pone dinero en tu caja." },
+   527→        { value: "24/7", label: "Máquina de captación funcionando sin parar." },
+   528→      ],
+   529→      regionTag: "— ATENCIÓN",
+   530→      regions: [
+   531→        { name: "Brasil", sublabel: "Todas las regiones" },
+   532→        { name: "Estados Unidos", sublabel: "Mercado americano" },
+   533→        { name: "Europa", sublabel: "Irlanda y Portugal" },
+   534→        { name: "Australia", sublabel: "Sydney" },
+   535→      ],
+   536→    },
+   537→    integrations: {
+   538→      eyebrow: "— Integración Total",
+   539→      title1: "Connect",
+   540→      title2: "everything.",
+   541→      description:
+   542→        "Tus anuncios, tus páginas y tu WhatsApp integrados en un ecosistema de alto rendimiento. Automatizamos el camino del clic hasta el cierre para que tu empresa venda todos los días.",
+   543→    },
+   544→    metrics: {
+   545→      title1: "Clientes que",
+   546→      title2: "recomiendan a Connect.",
+   547→    },
+   548→    testimonials: {
+   549→      badge: "5.0/5 • 150+ reseñas",
+   550→    },
+   551→    contato: {
+   552→      eyebrow: "— Contacto",
+   553→      title1: "Hablemos",
+   554→      title2: "sobre tu proyecto.",
+   555→      description:
+   556→        "Cuéntanos a dónde quieres llegar. En pocas horas recibirás un diagnóstico gratuito y un plan de acción a medida para tu negocio.",
+   557→      diferenciais: [
+   558→        { label: "Enfoque en ROI", value: "Enfoque total en ROI y resultados medibles. (Sin suposiciones)." },
+   559→        { label: "A medida", value: "Estrategia a medida construida desde cero para tu negocio." },
+   560→        { label: "Atención cercana", value: "Atención cercana, humana y acceso directo al equipo." },
+   561→        { label: "Visión global", value: "Comprensión global del emprendedor, adaptada a cualquier mercado." },
+   562→      ],
+   563→      form: {
+   564→        name: "Nombre *",
+   565→        namePlaceholder: "Tu nombre",
+   566→        email: "Email *",
+   567→        emailPlaceholder: "tu@empresa.com",
+   568→        phone: "Teléfono / WhatsApp",
+   569→        phonePlaceholder: "(51) 99458-6458",
+   570→        social: "@Redes sociales",
+   571→        socialPlaceholder: "@tuempresa",
+   572→        company: "Empresa",
+   573→        companyPlaceholder: "Nombre de tu empresa (opcional)",
+   574→        message: "Mensaje *",
+   575→        messagePlaceholder: "Cuéntanos sobre tu negocio y a dónde quieres llegar...",
+   576→        submit: "Enviar mensaje",
+   577→        sending: "Enviando...",
+   578→        sent: "✓ ¡Mensaje enviado!",
+   579→        sentMessage: "✓ ¡Gracias! Nos pondremos en contacto en 24 horas.",
+   580→        error: "Error al enviar. Intenta de nuevo o contáctanos por WhatsApp.",
+   581→      },
+   582→    },
+   583→    quemSomos: {
+   584→      eyebrow: "— Sobre Nosotros",
+   585→      title1: "Mucho gusto,",
+   586→      title2: "somos Connect.",
+   587→      paragraphs: [
+   588→        "Nacimos de la práctica. No creemos en rodeos, jerga técnica exagerada o quedarnos solo en la teoría esperando el momento 'perfecto'.",
+   589→        "Nuestro negocio es remangarnos, estructurar lo que hay que hacer y optimizar el proceso para dar resultados. Vemos mucho más allá de la herramienta: sea en tráfico, diseño o automatizaciones, nuestro objetivo es hacer crecer tu proyecto con seguridad.",
+   590→        "Somos la mano derecha que habla tu idioma, simplifica lo digital y se enfoca en lo que realmente importa: el crecimiento de tu negocio.",
+   591→      ],
+   592→      scrollHint: "Desplázate para explorar",
+   593→    },
+   594→    cta: {
+   595→      eyebrow: "— Empecemos",
+   596→      title1: "¿Listo para hacer",
+   597→      title2: "tu empresa",
+   598→      title3: "crecer de verdad?",
+   599→      description:
+   600→        "Da el primer paso hoy. Recibe un diagnóstico gratuito y un plan de acción a medida para tu negocio — sin compromiso, sin rodeos. Solo estrategia que funciona.",
+   601→      button1: "Hablar por WhatsApp ahora",
+   602→      button2: "Agendar diagnóstico gratuito",
+   603→      trust: [
+   604→        "Respuesta en 24h",
+   605→        "Atención en Brasil y el extranjero",
+   606→        "Sin contratos, sin tarifa de setup",
+   607→      ],
+   608→    },
+   609→    footer: {
+   610→      description:
+   611→        "Agencia de marketing digital enfocada en resultados reales. Estrategia, tráfico pago y automatizaciones para hacer crecer tu empresa todos los días.",
+   612→      columns: {
+   613→        Contato: [
+   614→          "contato@connect.com.br",
+   615→          "WhatsApp: +55 51 99458-6458",
+   616→          "Atención en Brasil y el Extranjero",
+   617→          "Lun–Vie, 9h a 18h",
+   618→        ],
+   619→        Legal: ["Privacidad", "Términos de Uso", "Política de Cookies"],
+   620→      },
+   621→      copyright: "Connect. Todos los derechos reservados.",
+   622→      status: "Atención activa",
+   623→      tagline: "Hecho en Brasil para el mundo",
+   624→    },
+   625→  },
+   626→};
+   627→
+   628→const LanguageContext = createContext<LanguageContextType | null>(null);
+   629→
+   630→export function LanguageProvider({ children }: { children: ReactNode }) {
+   631→  const [lang, setLang] = useState<Language>("PT");
+   632→  return (
+   633→    <LanguageContext.Provider value={{ lang, setLang, t: translations[lang] }}>
+   634→      {children}
+   635→    </LanguageContext.Provider>
+   636→  );
+   637→}
+   638→
+   639→export function useLanguage() {
+   640→  const ctx = useContext(LanguageContext);
+   641→  if (!ctx) throw new Error("useLanguage must be used within LanguageProvider");
+   642→  return ctx;
+   643→}
+   644→

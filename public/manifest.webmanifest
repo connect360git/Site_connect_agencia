@@ -1,0 +1,27 @@
+{
+  "name": "Connect — Agência de Marketing Digital",
+  "short_name": "Connect",
+  "description": "Agência de marketing digital especialista em tráfego pago, posicionamento digital, copy e design para PMEs no Brasil e exterior.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#10e3dc",
+  "orientation": "portrait-primary",
+  "lang": "pt-BR",
+  "dir": "ltr",
+  "categories": ["business", "marketing", "advertising"],
+  "icons": [
+    {
+      "src": "/favicon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/favicon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
